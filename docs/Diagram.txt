@@ -1,0 +1,29 @@
+table users {
+  id integer [primary key]
+  username varchar [not null]
+  email varchar [not null, unique]
+  senha varchar [not null]
+  created_at timestamp
+}
+
+table notebooks {
+  id integer [primary key]
+  user_id integer [not null]
+  titulo varchar [not null]
+  criado_em timestamp
+  atualizado_em timestamp
+  cor varchar(7) [default: '#FFFFFF']
+}
+
+table notas {
+  id integer [primary key]
+  notebook_id integer [not null]
+  titulo varchar
+  conteudo text
+  criado_em timestamp
+  atualizado_em timestamp
+}
+
+
+Ref: "public"."users"."id" < "public"."notebooks"."user_id"
+Ref: "public"."notebooks"."id" < "public"."notas"."notebook_id"

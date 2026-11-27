@@ -1,0 +1,12 @@
+# Ambiente virtual
+.venv
+venv/
+
+# Cache e arquivos compilados do Python
+__pycache__
+*.py[cod]
+
+# Credenciais (o .env.example continua indo para o git)
+.env
+.env.*
+!.env.example
