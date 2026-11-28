@@ -1,0 +1,14 @@
+# Ambientes virtuais e segredos
+.venv
+venv
+.env
+.env.*
+
+# Cache e compilados do Python (em qualquer pasta)
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+
+# O Docker usa estes dois no build, mas a imagem não precisa deles
+Dockerfile
+.dockerignore

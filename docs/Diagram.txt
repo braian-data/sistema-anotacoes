@@ -12,7 +12,7 @@ table notebooks {
   titulo varchar [not null]
   criado_em timestamp
   atualizado_em timestamp
-  cor varchar(7) [default: '#FFFFFF']
+  cor varchar(7) [default: '#ffffff']
 }
 
 table notas {
