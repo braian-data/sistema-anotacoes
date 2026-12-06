@@ -15,7 +15,7 @@ Aplicação fullstack de anotações, construída para praticar arquitetura de b
 
 - [x] Backend em contêiner com FastAPI
 - [x] Conexão com PostgreSQL via SQLAlchemy (`/health`)
-- [ ] Modelos e migrações
+- [x] Modelos e migrações
 - [ ] Autenticação
 - [ ] CRUD de anotações
 - [ ] Frontend em React
