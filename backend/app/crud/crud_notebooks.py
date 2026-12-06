@@ -1,3 +1,4 @@
+
 from sqlalchemy.orm import Session
 
 from app.models.notebooks import Notebooks
@@ -19,15 +20,16 @@ def criar_notebook(db: Session, dados: NotebookCreate, user_id: int):
     return novo_notebook
 
 
-# Buscar notebook pelo ID
-def buscar_notebook_por_id(db: Session, notebook_id: int):
+# Buscar notebook pelo ID, pertencente ao usuário
+def buscar_notebook_por_id(db: Session, notebook_id: int, user_id: int):
 
     return db.query(Notebooks).filter(
-        Notebooks.id == notebook_id
+        Notebooks.id == notebook_id,
+        Notebooks.user_id == user_id
     ).first()
 
 
-# Listar notebooks de um usuário
+# Listar notebooks do usuário
 def listar_notebooks(db: Session, user_id: int):
 
     return db.query(Notebooks).filter(
@@ -39,10 +41,11 @@ def listar_notebooks(db: Session, user_id: int):
 def atualizar_notebook(
     db: Session,
     notebook_id: int,
-    dados: NotebookUpdate
+    dados: NotebookUpdate,
+    user_id: int
 ):
 
-    notebook = buscar_notebook_por_id(db, notebook_id)
+    notebook = buscar_notebook_por_id(db, notebook_id, user_id)
 
     if notebook is None:
         return None
@@ -59,9 +62,9 @@ def atualizar_notebook(
 
 
 # Excluir notebook
-def excluir_notebook(db: Session, notebook_id: int):
+def excluir_notebook(db: Session, notebook_id: int, user_id: int):
 
-    notebook = buscar_notebook_por_id(db, notebook_id)
+    notebook = buscar_notebook_por_id(db, notebook_id, user_id)
 
     if notebook is None:
         return None

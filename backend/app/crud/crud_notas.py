@@ -1,6 +1,8 @@
+
 from sqlalchemy.orm import Session
 
-from app.models.nota import Nota
+from app.models.notas import Nota
+from app.models.notebooks import Notebooks
 from app.schemas.notas import NotasCreate, NotasUpdate
 
 
@@ -20,10 +22,16 @@ def criar_nota(db: Session, dados: NotasCreate, notebook_id: int):
     return nova_nota
 
 
-# Buscar nota pelo ID
-def buscar_nota_por_id(db: Session, nota_id: int):
+# Buscar nota pelo ID, pertencente ao usuário
+def buscar_nota_por_id(db: Session, nota_id: int, user_id: int):
 
-    return db.query(Nota).filter(Nota.id == nota_id).first()
+    return db.query(Nota).join(
+        Notebooks,
+        Nota.notebook_id == Notebooks.id
+    ).filter(
+        Nota.id == nota_id,
+        Notebooks.user_id == user_id
+    ).first()
 
 
 # Listar notas de um notebook
@@ -35,9 +43,14 @@ def listar_notas(db: Session, notebook_id: int):
 
 
 # Atualizar nota
-def atualizar_nota(db: Session, nota_id: int, dados: NotasUpdate):
+def atualizar_nota(
+    db: Session,
+    nota_id: int,
+    dados: NotasUpdate,
+    user_id: int
+):
 
-    nota = buscar_nota_por_id(db, nota_id)
+    nota = buscar_nota_por_id(db, nota_id, user_id)
 
     if nota is None:
         return None
@@ -54,9 +67,9 @@ def atualizar_nota(db: Session, nota_id: int, dados: NotasUpdate):
 
 
 # Excluir nota
-def excluir_nota(db: Session, nota_id: int):
+def excluir_nota(db: Session, nota_id: int, user_id: int):
 
-    nota = buscar_nota_por_id(db, nota_id)
+    nota = buscar_nota_por_id(db, nota_id, user_id)
 
     if nota is None:
         return None
