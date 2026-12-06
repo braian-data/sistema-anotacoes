@@ -24,7 +24,8 @@ class Notebooks(Base):
         ForeignKey("users.id", ondelete="CASCADE"), nullable=False
     )
 
-    user: Mapped["User"] = relationship("User", back_populates="notebooks")
+    user: Mapped["Usuario"] = relationship("Usuario", back_populates="notebooks")
+
     notas: Mapped[list["Nota"]] = relationship(
         "Nota",
         back_populates="notebook",

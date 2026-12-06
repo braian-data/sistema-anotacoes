@@ -1,27 +1,33 @@
+
 from sqlalchemy.orm import Session
-from pwdlib import PasswordHash
+from sqlalchemy.exc import IntegrityError
+from fastapi import HTTPException
 
-from app.models.usuario import Usuario
-from app.schemas.usuario import UsuarioCreate, UsuarioUpdate
-
-
-password_hash = PasswordHash.recommended()
+from app.models.user import Usuario
+from app.schemas.users import UserCreate, UserUpdate
+from app.core.security import hash_password
 
 
 # CREATE - Criar usuário
-def criar_usuario(db: Session, dados: UsuarioCreate):
-
-    senha_hash = password_hash.hash(dados.senha)
+def criar_usuario(db: Session, dados: UserCreate):
 
     novo_usuario = Usuario(
-        nome=dados.nome,
+        username=dados.username,
         email=dados.email,
-        senha_hash=senha_hash
+        password_hash=hash_password(dados.password)
     )
 
-    db.add(novo_usuario)
-    db.commit()
-    db.refresh(novo_usuario) 
+    try:
+        db.add(novo_usuario)
+        db.commit()
+        db.refresh(novo_usuario)
+
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail="Email ou username já cadastrado."
+        )
 
     return novo_usuario
 
@@ -52,7 +58,7 @@ def listar_usuarios(db: Session, skip: int = 0, limit: int = 100):
 def atualizar_usuario(
     db: Session,
     usuario_id: int,
-    dados: UsuarioUpdate
+    dados: UserUpdate
 ):
 
     usuario = buscar_usuario_por_id(db, usuario_id)
@@ -62,15 +68,23 @@ def atualizar_usuario(
 
     dados_atualizados = dados.model_dump(exclude_unset=True)
 
-    if "senha" in dados_atualizados:
-        senha = dados_atualizados.pop("senha")
-        dados_atualizados["senha_hash"] = password_hash.hash(senha)
+    if "password" in dados_atualizados:
+        senha = dados_atualizados.pop("password")
+        dados_atualizados["password_hash"] = hash_password(senha)
 
     for campo, valor in dados_atualizados.items():
         setattr(usuario, campo, valor)
 
-    db.commit()
-    db.refresh(usuario)
+    try:
+        db.commit()
+        db.refresh(usuario)
+
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail="Email ou username já cadastrado."
+        )
 
     return usuario
 
