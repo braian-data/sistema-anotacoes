@@ -1,5 +1,5 @@
 
-const API_URL = 'http://localhost:8000'
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
 export async function apiRequest(
   endpoint: string,
@@ -18,10 +18,7 @@ export async function apiRequest(
     },
   })
 
-  // Lê a resposta como texto
   const texto = await response.text()
-
-  // Só converte para JSON se existir conteúdo
   const data = texto ? JSON.parse(texto) : null
 
   if (!response.ok) {
