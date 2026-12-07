@@ -4,6 +4,10 @@ Aplicação web para gerenciamento de notebooks e notas pessoais, com autentica�
 
 O projeto foi desenvolvido com o objetivo de praticar desenvolvimento Backend e integração com uma aplicação Frontend, utilizando uma API REST.
 
+Acesse o Sistema de Anotações pelo link:
+
+https://sistema-anotacoes-frontend.onrender.com
+
 ## Tecnologias utilizadas
 
 ### Backend
